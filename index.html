@@ -1,15 +1,13 @@
-
 <!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coffee Monkey — Главная</title><link rel="stylesheet" href="style.css"></head><body>
 
 <div class="top-bar">
   <span>📍 Барнаул, ул. Взлётная, 33 к5, БЦ "Глобус", 1 этаж</span>
-  <span>📞 Поддержка: <a href="tel:+79835480494" class="phone">+7 (983) 548-04-94</a></span>
+  <span>📞 <a href="tel:+79835480494" class="phone">+7 (983) 548-04-94</a></span>
 </div>
 
 <header>
-  <div class="logo">Coffee <span>Monkey</span></div>
+  <a href="index.html" class="logo">Coffee <span>Monkey</span></a>
   <nav><ul>
-    <li><a href="index.html" class="active">Главная</a></li>
     <li><a href="about.html">О нас</a></li>
     <li><a href="menu.html">Меню</a></li>
     <li><a href="gallery.html">Галерея</a></li>
@@ -20,57 +18,73 @@
 
 <div class="hero">
   <h1>Кофейня-блинная<br>Coffee Monkey</h1>
-  <p>Домашние блины, свежий кофе и уют на Взлётной. Средний чек — всего 300 ₽.</p>
+  <p>Домашние блины, свежеобжаренный кофе и невероятная атмосфера в самом сердце Индустриального района Барнаула.</p>
   <div class="btn-group">
     <a href="menu.html" class="btn btn-primary">Смотреть меню</a>
     <a href="gallery.html" class="btn btn-outline">Наша атмосфера</a>
   </div>
 </div>
 
+<!-- Блок с очень большим количеством текста -->
+<section>
+  <h2>Добро пожаловать в Coffee Monkey</h2>
+  <div class="text-block">
+    <h3>Наша история</h3>
+    <p>Coffee Monkey появилась как маленькая мечта о месте, где каждый сможет почувствовать себя как дома. Мы открылись на Взлётной, 33к5 в бизнес-центре «Глобус» и сразу полюбились жителям Индустриального района. Наша главная идея — это не просто кофейня, а место силы, где можно начать утро с чашки ароматного эспрессо и тарелки горячих блинов.</p>
+    <p>Мы гордимся тем, что наши гости возвращаются к нам снова и снова. Кто-то забегает на пять минут за капучино с собой, а кто-то остаётся на целый час, чтобы насладиться завтраком у панорамного окна с видом на город.</p>
+  </div>
+
+  <div class="text-block">
+    <h3>Почему выбирают нас?</h3>
+    <p><strong>1. Настоящая домашняя еда.</strong> Наши блины готовятся по традиционным рецептам, которые передаются из поколения в поколение. Мы не используем полуфабрикаты, а тесто замешиваем каждое утро вручную.</p>
+    <p><strong>2. Свежеобжаренный кофе.</strong> Мы работаем только с проверенными поставщиками зерна. Каждая чашка — это идеальный баланс кислотности и горечи, который достигается благодаря точной настройке кофемашины.</p>
+    <p><strong>3. Доступные цены.</strong> Средний чек в нашей кофейне составляет всего 300 рублей. Мы верим, что вкусная еда и качественный кофе должны быть доступны каждому, а не только по особым случаям.</p>
+    <p><strong>4. Уютная атмосфера.</strong> Панорамные окна, мягкий свет, приветливые бариста — всё это создаёт ощущение уюта и спокойствия. У нас можно поработать за ноутбуком, встретиться с друзьями или просто почитать книгу.</p>
+  </div>
+
+  <div class="text-block">
+    <h3>Наша философия</h3>
+    <p>Мы верим, что кофейня — это не просто точка на карте. Это место, где рождаются идеи, заключаются сделки, случаются первые свидания и просто проходят хорошие дни. Coffee Monkey — это пространство, где каждый гость чувствует себя желанным.</p>
+    <p>Мы всегда рады новым лицам и счастливы видеть постоянных гостей. Если вы ещё не были у нас — заходите, мы угостим вас лучшим кофе в районе!</p>
+  </div>
+</section>
+
+<!-- Фото атмосферы -->
 <section>
   <h2>Наша атмосфера</h2>
   <div class="gallery">
-    <!-- Используем ваши фото. Убедитесь, что они лежат в папке с сайтом -->
-    <img src="atm-1.jpg" alt="Вид на храм из окна кофейни">
-    <img src="atm-2.jpg" alt="Уютный вид из окна с гирляндами">
-    <img src="coffee-2.jpg" alt="Кофе с собой на фоне храма">
+    <img src="atm-1.jpg" alt="Вид на храм из окна">
+    <img src="atm-2.jpg" alt="Гирлянды на окне">
+    <img src="coffee-2.jpg" alt="Кофе у окна">
   </div>
   <div style="text-align:center;margin-top:24px"><a href="gallery.html" class="btn btn-outline">Смотреть всю галерею</a></div>
 </section>
 
-<section>
-  <h2>О нас</h2>
-  <div class="card" style="text-align:center;max-width:700px;margin:0 auto">
-    <p>Уютная кофейня-блинная в Индустриальном районе. Готовим блины по домашним рецептам, варим кофе. Гости отмечают приветливый персонал и вкусные завтраки.</p>
-    <a href="about.html" class="btn btn-primary" style="margin-top:16px">Подробнее</a>
-  </div>
-</section>
-
+<!-- Меню-превью -->
 <section>
   <h2>Популярное из меню</h2>
-  <div class="card-grid">
-    <div class="card"><h3>🥞 Блины с творогом</h3><p>150 ₽</p></div>
-    <div class="card"><h3>☕ Капучино</h3><p>130 ₽</p></div>
-    <div class="card"><h3>🍰 Сырники</h3><p>140 ₽</p></div>
+  <div class="gallery" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+    <div class="text-block" style="text-align:center; padding: 24px;">
+      <h3>🥞 Блины с творогом</h3>
+      <p style="color: var(--brown-dark); font-weight: bold; font-size: 20px;">150 ₽</p>
+      <p>Классика, которую любят все. Нежные блины с домашним творогом.</p>
+    </div>
+    <div class="text-block" style="text-align:center; padding: 24px;">
+      <h3>☕ Капучино</h3>
+      <p style="color: var(--brown-dark); font-weight: bold; font-size: 20px;">130 ₽</p>
+      <p>Идеальный баланс эспрессо и молочной пенки.</p>
+    </div>
+    <div class="text-block" style="text-align:center; padding: 24px;">
+      <h3>🍰 Сырники</h3>
+      <p style="color: var(--brown-dark); font-weight: bold; font-size: 20px;">140 ₽</p>
+      <p>Нежные, с хрустящей корочкой и сметаной.</p>
+    </div>
   </div>
-  <div style="text-align:center;margin-top:24px"><a href="menu.html" class="btn btn-primary">Всё меню</a></div>
-</section>
-
-<section>
-  <h2>Отзывы гостей</h2>
-  <div class="card" style="border-left:4px solid var(--green)">
-    <div style="font-weight:700;color:var(--green);margin-bottom:8px">Юля Кари ★★★★★</div>
-    <p style="font-style:italic;color:var(--text-muted)">«Очень уютное кафе с быстрой подачей заказа и очень вкусными блюдами. И при этом цены "не кусаются"! Отличное место для завтрака»</p>
-  </div>
-  <div class="card" style="border-left:4px solid var(--green);margin-top:16px">
-    <div style="font-weight:700;color:var(--green);margin-bottom:8px">Андрей Зверев ★★★★★</div>
-    <p style="font-style:italic;color:var(--text-muted)">«Ощущение счастья когда заходишь. Девочки здороваются с каждым кто открыл дверь. Чай таежный невероятно вкусный!»</p>
-  </div>
-  <div style="text-align:center;margin-top:16px"><a href="reviews.html" class="btn btn-outline">Все отзывы</a></div>
+  <div style="text-align:center;margin-top:32px"><a href="menu.html" class="btn btn-primary">Всё меню</a></div>
 </section>
 
 <div class="contact-banner">
-  <h2>Ждём вас</h2>
+  <h2>Ждём вас в гости</h2>
   <p>📍 ул. Взлётная, 33 к5, БЦ "Глобус", 1 этаж</p>
   <p>📞 +7 (983) 548-04-94</p>
   <p>🕒 Пн–Пт 08:00–19:00</p>
