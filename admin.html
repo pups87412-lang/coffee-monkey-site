@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Админ-панель — Заказы</title><link rel="stylesheet" href="style.css"></head><body>
+
+<div class="top-bar">
+  <span>📍 Барнаул, ул. Взлётная, 33 к5, 1 этаж</span>
+  <span>📞 <a href="tel:+79835480494" class="phone">+7 (983) 548-04-94</a></span>
+</div>
+
+<header>
+  <a href="index.html" class="logo">Coffee <span>Monkey</span></a>
+  <nav><ul>
+    <li><a href="about.html">О нас</a></li>
+    <li><a href="menu.html">Меню</a></li>
+    <li><a href="reviews.html">Отзывы</a></li>
+    <li><a href="admin.html" class="active">Заказы (админ)</a></li>
+  </ul></nav>
+</header>
+
+<section class="admin-orders">
+  <h2>📋 Заказы</h2>
+  <p style="text-align:center; color:var(--text-muted); margin-bottom:20px;">Здесь отображаются заказы, оформленные в этом браузере.</p>
+  <div id="ordersList"></div>
+  <div style="text-align:center; margin-top:20px;">
+    <button onclick="clearOrders()" class="btn btn-outline" style="background:#e74c3c;color:white;border-color:#e74c3c;">Очистить все заказы</button>
+  </div>
+</section>
+
+<script>
+function renderOrders() {
+  const orders = JSON.parse(localStorage.getItem('orders')) || [];
+  const container = document.getElementById('ordersList');
+  
+  if (orders.length === 0) {
+    container.innerHTML = '<p style="text-align:center; color:var(--text-muted);">Заказов пока нет.</p>';
+    return;
+  }
+  
+  container.innerHTML = orders.reverse().map(order => `
+    <div class="admin-order-card">
+      <h3>Заказ #${order.id} — ${order.name}</h3>
+      <div class="order-meta">📅 ${order.date} | 📞 ${order.phone} | 📍 ${order.address}</div>
+      <div class="order-items">
+        ${order.items.map(item => `• ${item.name} × ${item.qty} = ${parseInt(item.price.replace(/\\D/g, '')) * item.qty} ₽`).join('<br>')}
+      </div>
+      <div class="order-total">Итого: ${order.total} ₽</div>
+      <div style="margin-top:10px;">
+        <strong>Статус:</strong> ${order.status}
+        <button onclick="changeStatus(${order.id})" class="btn btn-outline" style="margin-left:10px; padding:6px 14px; font-size:13px;">Сменить статус</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function changeStatus(id) {
+  let orders = JSON.parse(localStorage.getItem('orders')) || [];
+  const order = orders.find(o => o.id === id);
+  if (order) {
+    const statuses = ['Новый', 'Готовится', 'Готов', 'Выдан'];
+    const currentIndex = statuses.indexOf(order.status);
+    order.status = statuses[(currentIndex + 1) % statuses.length];
+    localStorage.setItem('orders', JSON.stringify(orders));
+    renderOrders();
+  }
+}
+
+function clearOrders() {
+  if (confirm('Удалить все заказы?')) {
+    localStorage.removeItem('orders');
+    renderOrders();
+  }
+}
+
+renderOrders();
+</script>
+</body></html>
