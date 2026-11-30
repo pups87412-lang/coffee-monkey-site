@@ -2,7 +2,7 @@
 
 <div class="top-bar">
   <span>📍 Барнаул, ул. Взлётная, 33 к5, БЦ "Глобус", 1 этаж</span>
-  <span>📞 <a href="tel:+79835480494" class="phone">+7 (983) 548-04-94</a></span>
+  <span>📞 <a href="tel:+73852600232" class="phone">+7 (3852) 600-232</a></span>
 </div>
 
 <header>
@@ -10,9 +10,8 @@
   <nav><ul>
     <li><a href="about.html">О нас</a></li>
     <li><a href="menu.html">Меню</a></li>
-    <li><a href="gallery.html">Галерея</a></li>
     <li><a href="reviews.html">Отзывы</a></li>
-    <li><button onclick="openModal()" class="nav-cta">Заказать</button></li>
+    <li><button onclick="openOrderModal()" class="nav-cta">Заказать</button></li>
   </ul></nav>
 </header>
 
@@ -21,12 +20,13 @@
   <p>Домашние блины, свежеобжаренный кофе и невероятная атмосфера в самом сердце Индустриального района Барнаула.</p>
   <div class="btn-group">
     <a href="menu.html" class="btn btn-primary">Смотреть меню</a>
-    <a href="gallery.html" class="btn btn-outline">Наша атмосфера</a>
+    <a href="about.html" class="btn btn-outline">Узнать о нас</a>
   </div>
 </div>
 
 <section>
   <h2>Добро пожаловать</h2>
+  
   <div class="text-block">
     <h3>Наша история</h3>
     <p>Coffee Monkey появилась как маленькая мечта о месте, где каждый сможет почувствовать себя как дома. Мы открылись на Взлётной, 33к5 в бизнес-центре «Глобус» и сразу полюбились жителям Индустриального района. Наша главная идея — это не просто кофейня, а место силы, где можно начать утро с чашки ароматного эспрессо и тарелки горячих блинов.</p>
@@ -42,41 +42,12 @@
   </div>
 </section>
 
-<section>
-  <h2>Наша атмосфера</h2>
-  <div class="gallery">
-    <img src="atm-1.jpg" alt="Вид на храм">
-    <img src="atm-2.jpg" alt="Гирлянды на окне">
-    <img src="coffee-2.jpg" alt="Кофе у окна">
-  </div>
-  <div style="text-align:center;margin-top:24px"><a href="gallery.html" class="btn btn-outline">Смотреть всю галерею</a></div>
-</section>
-
-<section>
-  <h2>Популярное из меню</h2>
-  <div class="gallery" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
-    <div class="text-block" style="text-align:center; padding: 24px;">
-      <h3>🥞 Блины с творогом</h3>
-      <p style="color: var(--brown-dark); font-weight: bold; font-size: 20px;">150 ₽</p>
-    </div>
-    <div class="text-block" style="text-align:center; padding: 24px;">
-      <h3>☕ Капучино</h3>
-      <p style="color: var(--brown-dark); font-weight: bold; font-size: 20px;">130 ₽</p>
-    </div>
-    <div class="text-block" style="text-align:center; padding: 24px;">
-      <h3>🍰 Сырники</h3>
-      <p style="color: var(--brown-dark); font-weight: bold; font-size: 20px;">140 ₽</p>
-    </div>
-  </div>
-  <div style="text-align:center;margin-top:32px"><a href="menu.html" class="btn btn-primary">Всё меню</a></div>
-</section>
-
 <div class="contact-banner">
   <h2>Ждём вас в гости</h2>
   <p>📍 ул. Взлётная, 33 к5, БЦ "Глобус", 1 этаж</p>
-  <p>📞 +7 (983) 548-04-94</p>
+  <p>📞 +7 (3852) 600-232</p>
   <p>🕒 Пн–Пт 08:00–19:00</p>
-  <button onclick="openModal()" class="btn btn-primary">Заказать</button>
+  <button onclick="openOrderModal()" class="btn btn-primary">Заказать</button>
 </div>
 
 <footer>© 2026 Coffee Monkey · Барнаул</footer>
@@ -84,19 +55,19 @@
 <!-- Модальное окно -->
 <div class="modal-overlay" id="orderModal">
   <div class="modal">
-    <button class="close-btn" onclick="closeModal()">×</button>
+    <button class="close-btn" onclick="closeOrderModal()">×</button>
     <h3>Оформить заказ</h3>
     <p>Выберите удобный способ связи, и мы примем ваш заказ.</p>
     <div class="modal-buttons">
-      <a href="tel:+79835480494" class="btn btn-primary">📞 Позвонить</a>
-      <a href="https://wa.me/79835480494" target="_blank" class="btn btn-outline">💬 Написать в WhatsApp</a>
+      <a href="tel:+73852600232" class="btn btn-primary">📞 Позвонить</a>
+      <a href="https://wa.me/73852600232" target="_blank" class="btn btn-outline">💬 Написать в WhatsApp</a>
     </div>
   </div>
 </div>
 
 <script>
-function openModal() { document.getElementById('orderModal').classList.add('active'); }
-function closeModal() { document.getElementById('orderModal').classList.remove('active'); }
-document.getElementById('orderModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+function openOrderModal() { document.getElementById('orderModal').classList.add('active'); }
+function closeOrderModal() { document.getElementById('orderModal').classList.remove('active'); }
+document.getElementById('orderModal').addEventListener('click', function(e) { if (e.target === this) closeOrderModal(); });
 </script>
 </body></html>
