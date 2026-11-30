@@ -1,4 +1,6 @@
-// === КОРЗИНА ===
+// === ВАШ ЮЗЕРНЕЙМ В TELEGRAM (без @) ===
+const TELEGRAM_USERNAME = 'maykin_sell';
+
 let cart = JSON.parse(localStorage.getItem('cart')) || [];
 
 function saveCart() {
@@ -77,7 +79,7 @@ function closeCart() {
   document.getElementById('cartModal').classList.remove('active');
 }
 
-// === ОФОРМЛЕНИЕ ЗАКАЗА (БЕЗ TELEGRAM) ===
+// === ОФОРМЛЕНИЕ ЗАКАЗА С ОТКРЫТИЕМ TELEGRAM ===
 function placeOrder() {
   const name = document.getElementById('orderName').value.trim();
   const phone = document.getElementById('orderPhone').value.trim();
@@ -98,31 +100,44 @@ function placeOrder() {
     return sum + price * item.qty;
   }, 0);
   
+  // Формируем текст заказа
+  const orderText = `
+🛒 НОВЫЙ ЗАКАЗ
+👤 Имя: ${name}
+📞 Телефон: ${phone}
+📍 Адрес: ${address || 'Самовывоз'}
+🍽 Состав:
+${cart.map(item => `• ${item.name} × ${item.qty} = ${parseInt(item.price.replace(/\D/g, '')) * item.qty} ₽`).join('\n')}
+💰 Итого: ${total} ₽
+⏰ Время: ${new Date().toLocaleString('ru-RU')}
+  `.trim();
+  
+  const encodedText = encodeURIComponent(orderText);
+  
+  // Открываем Telegram с предзаполненным сообщением
+  const tgLink = `https://t.me/${TELEGRAM_USERNAME}?text=${encodedText}`;
+  window.open(tgLink, '_blank');
+  
+  // Сохраняем заказ локально (для админ-панели)
   const order = {
     id: Date.now(),
     date: new Date().toLocaleString('ru-RU'),
-    name,
-    phone,
-    address: address || 'Самовывоз',
-    items: [...cart],
-    total: total,
-    status: 'Новый'
+    name, phone, address: address || 'Самовывоз',
+    items: [...cart], total, status: 'Новый'
   };
-  
-  // Сохраняем заказ локально
   let orders = JSON.parse(localStorage.getItem('orders')) || [];
   orders.push(order);
   localStorage.setItem('orders', JSON.stringify(orders));
   
-  // Очищаем корзину
+  // Очищаем корзину и поля
   cart = [];
   saveCart();
   closeCart();
-  
-  alert(`Спасибо, ${name}! Ваш заказ принят. Мы позвоним на ${phone} для подтверждения.`);
   document.getElementById('orderName').value = '';
   document.getElementById('orderPhone').value = '';
   document.getElementById('orderAddress').value = '';
+  
+  alert(`Спасибо, ${name}! Сейчас откроется Telegram — нажмите «Отправить», чтобы завершить заказ.`);
 }
 
 // Инициализация при загрузке
