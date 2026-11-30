@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Меню — Coffee Monkey</title><link rel="stylesheet" href="style.css"></head><body>
+
+<div class="top-bar">
+  <span>📍 Барнаул, ул. Взлётная, 33 к5, 1 этаж</span>
+  <span>📞 <a href="tel:+79835480494" class="phone">+7 (983) 548-04-94</a></span>
+</div>
+
+<header>
+  <a href="index.html" class="logo">Coffee <span>Monkey</span></a>
+  <nav><ul>
+    <li><a href="about.html">О нас</a></li>
+    <li><a href="menu.html" class="active">Меню</a></li>
+    <li><a href="gallery.html">Галерея</a></li>
+    <li><a href="reviews.html">Отзывы</a></li>
+    <li><a href="tel:+79835480494" class="nav-cta">Позвонить</a></li>
+  </ul></nav>
+</header>
+
+<section>
+  <h2>Меню</h2>
+  
+  <div style="text-align: center; margin-bottom: 32px;">
+    <p style="color: var(--text-muted); font-size: 18px;">Выберите категорию, чтобы увидеть наши хиты.</p>
+  </div>
+
+  <div class="filters" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px;">
+    <button class="btn btn-outline active" onclick="filterMenu('all', this)" style="background: var(--brown); color: white;">Всё</button>
+    <button class="btn btn-outline" onclick="filterMenu('trend', this)">🔥 В тренде</button>
+    <button class="btn btn-outline" onclick="filterMenu('popular', this)">⭐ Часто берут</button>
+    <button class="btn btn-outline" onclick="filterMenu('value', this)">💰 Выгодно</button>
+  </div>
+
+  <div id="menu-list">
+    <!-- В тренде -->
+    <div class="menu-section" data-cat="trend">
+      <div class="text-block">
+        <h3>🔥 В тренде</h3>
+        <div class="menu-item"><span>Сырники с солёной карамелью</span><span class="price">489 ₽</span></div>
+        <div class="menu-item"><span>Шакшука с рикоттой</span><span class="price">429 ₽</span></div>
+        <div class="menu-item"><span>Омлет с лососем и авокадо</span><span class="price">579 ₽</span></div>
+      </div>
+    </div>
+
+    <!-- Часто берут -->
+    <div class="menu-section" data-cat="popular">
+      <div class="text-block">
+        <h3>⭐ Часто берут</h3>
+        <div class="menu-item"><span>Блины с творогом</span><span class="price">150 ₽</span></div>
+        <div class="menu-item"><span>Капучино</span><span class="price">130 ₽</span></div>
+        <div class="menu-item"><span>Завтрак «Mr. Monkey»</span><span class="price">599 ₽</span></div>
+      </div>
+    </div>
+
+    <!-- Выгодно -->
+    <div class="menu-section" data-cat="value">
+      <div class="text-block">
+        <h3>💰 Выгодно</h3>
+        <div class="menu-item"><span>Эспрессо</span><span class="price">80 ₽</span></div>
+        <div class="menu-item"><span>Круассан</span><span class="price">90 ₽</span></div>
+        <div class="menu-item"><span>Блины с шоколадом</span><span class="price">130 ₽</span></div>
+      </div>
+    </div>
+
+    <!-- Все остальные -->
+    <div class="menu-section" data-cat="all">
+      <div class="text-block">
+        <h3>☕ Напитки</h3>
+        <div class="menu-item"><span>Латте</span><span class="price">140 ₽</span></div>
+        <div class="menu-item"><span>Раф</span><span class="price">150 ₽</span></div>
+        <div class="menu-item"><span>Американо</span><span class="price">100 ₽</span></div>
+      </div>
+    </div>
+
+    <div class="menu-section" data-cat="all">
+      <div class="text-block">
+        <h3>🥞 Блины</h3>
+        <div class="menu-item"><span>Блины с мясом</span><span class="price">180 ₽</span></div>
+        <div class="menu-item"><span>Блины с красной икрой</span><span class="price">250 ₽</span></div>
+        <div class="menu-item"><span>Блины с бананом и Nutella</span><span class="price">210 ₽</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="contact-banner">
+  <h2>Забронировать столик</h2>
+  <p>Позвоните нам, и мы встретим вас с улыбкой!</p>
+  <a href="tel:+79835480494" class="btn btn-primary">Позвонить</a>
+</div>
+
+<script>
+function filterMenu(cat, btn) {
+  document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  // Меняем стиль кнопки, чтобы было понятно, какая выбрана
+  document.querySelectorAll('.filters button').forEach(b => {
+    b.style.background = 'transparent'; 
+    b.style.color = 'var(--brown-dark)';
+  });
+  btn.style.background = 'var(--brown)';
+  btn.style.color = 'white';
+
+  document.querySelectorAll('.menu-section').forEach(sec => {
+    const c = sec.getAttribute('data-cat');
+    if (cat === 'all' || c === cat) {
+      sec.style.display = 'block';
+    } else {
+      sec.style.display = 'none';
+    }
+  });
+}
+</script>
+</body></html>
