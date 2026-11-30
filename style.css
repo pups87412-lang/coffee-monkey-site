@@ -1,18 +1,16 @@
-
 :root {
   --bg: #FDFBF7;           /* Светлый бежевый фон */
-  --bg-dark: #F4E4C1;      /* Светло-желтый */
+  --bg-dark: #F4E4C1;      /* Светло-желтый (основа для карточек) */
   --brown: #D4A373;        /* Светло-коричневый */
   --brown-dark: #B5835A;   /* Темнее для акцентов */
   --text: #4A3B32;         /* Темно-коричневый текст */
   --text-muted: #8A7A6E;   /* Приглушенный текст */
   --white: #FFFFFF;
-  --glow: #E8C9A0;
   
-  /* Новые светло-синие оттенки */
-  --blue-light: #E6F0FA;   /* Очень светлый голубой для фона блоков */
-  --blue-soft: #B3D4E8;    /* Мягкий голубой для акцентов */
-  --blue-dark: #7BA7C7;    /* Голубой для ховера */
+  /* Очень светло-зеленый */
+  --green-light: #E8F5E9;  /* Почти белый с зеленцой */
+  --green-soft: #C8E6C9;   /* Мягкий зеленый для ховера */
+  --green-title: #8FBC8F;  /* Светло-зеленый для названий блюд */
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -24,9 +22,9 @@ body {
 }
 a { text-decoration: none; color: inherit; }
 
-/* Верхняя полоса (теперь с голубым оттенком) */
+/* Верхняя полоса */
 .top-bar {
-  background: linear-gradient(90deg, var(--bg-dark) 0%, var(--blue-light) 100%);
+  background: var(--green-light);
   color: var(--text);
   font-size: 13px;
   padding: 10px 48px;
@@ -35,7 +33,7 @@ a { text-decoration: none; color: inherit; }
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  border-bottom: 1px solid var(--blue-soft);
+  border-bottom: 1px solid var(--green-soft);
 }
 .top-bar .phone { font-weight: 700; color: var(--brown-dark); }
 
@@ -50,7 +48,7 @@ header {
   align-items: center;
   padding: 16px 48px;
   z-index: 100;
-  border-bottom: 1px solid var(--blue-light);
+  border-bottom: 1px solid var(--bg-dark);
 }
 .logo {
   font-size: 26px;
@@ -59,7 +57,7 @@ header {
   letter-spacing: -0.5px;
   transition: color 0.3s;
 }
-.logo:hover { color: var(--blue-dark); }
+.logo:hover { color: var(--brown); }
 .logo span { color: var(--text); font-weight: 400; }
 
 /* Навигация */
@@ -82,11 +80,11 @@ nav a, nav button, .btn {
   font-family: inherit;
 }
 nav a:hover, nav a.active, nav button:hover, .btn:hover {
-  background: var(--blue-soft);
+  background: var(--green-light);
   color: var(--text);
-  border-color: var(--blue-dark);
+  border-color: var(--green-soft);
   transform: translateY(-2px);
-  box-shadow: 0 0 15px var(--blue-light);
+  box-shadow: 0 0 15px var(--green-light);
 }
 .nav-cta {
   background: var(--brown) !important;
@@ -94,16 +92,16 @@ nav a:hover, nav a.active, nav button:hover, .btn:hover {
   border-color: var(--brown);
 }
 .nav-cta:hover {
-  background: var(--blue-dark) !important;
-  border-color: var(--blue-dark);
-  box-shadow: 0 0 20px var(--blue-soft);
+  background: var(--brown-dark) !important;
+  border-color: var(--brown-dark);
+  box-shadow: 0 0 20px var(--bg-dark);
 }
 
-/* Hero (градиент бежевый + голубой) */
+/* Hero */
 .hero {
   padding: 100px 24px;
   text-align: center;
-  background: linear-gradient(135deg, var(--bg) 0%, var(--blue-light) 100%);
+  background: linear-gradient(135deg, var(--bg) 0%, var(--bg-dark) 100%);
 }
 .hero h1 { font-size: 52px; color: var(--brown-dark); margin-bottom: 20px; line-height: 1.2; }
 .hero p { font-size: 19px; color: var(--text-muted); max-width: 700px; margin: 0 auto 32px; }
@@ -116,12 +114,12 @@ h2::after {
   display: block;
   width: 60px;
   height: 4px;
-  background: linear-gradient(90deg, var(--brown) 0%, var(--blue-dark) 100%);
+  background: var(--brown);
   margin: 16px auto 0;
   border-radius: 2px;
 }
 
-/* Текстовые блоки (чередуем фон) */
+/* Текстовые блоки */
 .text-block {
   background: var(--white);
   padding: 40px;
@@ -133,7 +131,7 @@ h2::after {
 }
 .text-block:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(179, 212, 232, 0.2);
+  box-shadow: 0 8px 20px rgba(200, 230, 201, 0.3);
 }
 .text-block h3 { font-size: 22px; color: var(--brown-dark); margin-bottom: 16px; }
 .text-block p { font-size: 16px; color: var(--text-muted); margin-bottom: 12px; }
@@ -155,8 +153,8 @@ h2::after {
 }
 .menu-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 20px rgba(179, 212, 232, 0.25); /* Голубая тень */
-  border-color: var(--blue-soft);
+  box-shadow: 0 10px 20px rgba(200, 230, 201, 0.4);
+  border-color: var(--green-soft);
 }
 .menu-card img {
   width: 100%;
@@ -164,25 +162,33 @@ h2::after {
   object-fit: cover;
   display: block;
 }
+
+/* ФОН ПОД НАЗВАНИЕМ И ЦЕНОЙ - ГРАДИЕНТ */
 .menu-card-content {
   padding: 12px;
   text-align: center;
   cursor: pointer;
-  background: linear-gradient(to bottom, var(--white) 0%, var(--blue-light) 100%);
+  background: linear-gradient(135deg, var(--bg) 0%, var(--bg-dark) 100%);
+  border-top: 1px solid var(--bg-dark);
 }
-.menu-card-content:hover h3 {
-  color: var(--blue-dark);
-}
+
+/* НАЗВАНИЕ БЛЮДА - СВЕТЛО-ЗЕЛЕНОЕ */
 .menu-card-content h3 {
   font-size: 15px;
-  color: var(--brown-dark);
+  color: var(--green-title);
   margin-bottom: 6px;
   line-height: 1.3;
   transition: color 0.2s;
+  font-weight: 600;
 }
+.menu-card-content:hover h3 {
+  color: var(--green-soft);
+}
+
+/* ЦЕНА - КОРИЧНЕВАЯ */
 .menu-card-content .price {
   font-weight: 700;
-  color: var(--text);
+  color: var(--brown-dark);
   font-size: 16px;
 }
 
@@ -222,13 +228,13 @@ h2::after {
 .dish-modal-img { width: 100%; height: 250px; object-fit: cover; border-radius: 16px; margin-bottom: 20px; }
 .dish-modal-title { font-size: 28px; color: var(--brown-dark); margin-bottom: 10px; }
 .dish-modal-price { font-size: 24px; font-weight: 700; color: var(--brown); margin-bottom: 20px; }
-.dish-modal-ingredients { text-align: left; background: var(--white); padding: 20px; border-radius: 16px; border: 1px solid var(--blue-soft); }
+.dish-modal-ingredients { text-align: left; background: var(--white); padding: 20px; border-radius: 16px; border: 1px solid var(--green-soft); }
 .dish-modal-ingredients h4 { color: var(--brown-dark); margin-bottom: 10px; }
 .dish-modal-ingredients p { font-size: 15px; color: var(--text-muted); }
 
-/* Баннер контактов (с голубым градиентом) */
+/* Баннер контактов */
 .contact-banner {
-  background: linear-gradient(135deg, var(--brown) 0%, var(--blue-dark) 100%);
+  background: var(--brown);
   border-radius: 28px;
   padding: 56px 24px;
   text-align: center;
@@ -240,7 +246,7 @@ h2::after {
 .contact-banner h2::after { background: var(--bg-dark); }
 .contact-banner p { font-size: 18px; margin: 12px 0; }
 .contact-banner .btn-primary { background: var(--white); color: var(--brown-dark); margin-top: 20px; }
-.contact-banner .btn-primary:hover { background: var(--blue-light); }
+.contact-banner .btn-primary:hover { background: var(--green-light); }
 
 /* Подвал */
 footer {
@@ -259,7 +265,7 @@ footer {
   background: var(--white);
   padding: 32px;
   border-radius: 24px;
-  border: 1px solid var(--blue-soft);
+  border: 1px solid var(--green-soft);
   margin-top: 24px;
 }
 .review-form h3 { color: var(--brown-dark); margin-bottom: 20px; font-size: 22px; text-align: center; }
@@ -271,8 +277,8 @@ footer {
 }
 .review-form input:focus, .review-form textarea:focus {
   outline: none;
-  border-color: var(--blue-dark);
-  box-shadow: 0 0 0 3px var(--blue-light);
+  border-color: var(--green-soft);
+  box-shadow: 0 0 0 3px var(--green-light);
 }
 .star-rating { display: flex; gap: 6px; margin-bottom: 16px; font-size: 32px; cursor: pointer; justify-content: center; }
 .star-rating span { color: #E0D5C5; transition: color 0.2s; }
