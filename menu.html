@@ -12,127 +12,130 @@
     <li><a href="menu.html" class="active">Меню</a></li>
     <li><a href="gallery.html">Галерея</a></li>
     <li><a href="reviews.html">Отзывы</a></li>
-    <li><button onclick="openModal()" class="nav-cta">Заказать</button></li>
+    <li><button onclick="openOrderModal()" class="nav-cta">Заказать</button></li>
   </ul></nav>
 </header>
 
 <section>
   <h2>Меню</h2>
+  <p style="text-align: center; margin-bottom: 32px; color: var(--text-muted);">Нажмите на блюдо, чтобы узнать состав и подробности.</p>
   
-  <div style="text-align: center; margin-bottom: 32px;">
-    <p style="color: var(--text-muted); font-size: 18px;">Выберите категорию или посмотрите всё меню с подробным описанием каждого блюда.</p>
-  </div>
-
+  <!-- Фильтры -->
   <div class="filters" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px;">
-    <button class="btn btn-outline active" onclick="filterMenu('all', this)" style="background: var(--brown); color: white;">Всё</button>
-    <button class="btn btn-outline" onclick="filterMenu('trend', this)">🔥 В тренде</button>
-    <button class="btn btn-outline" onclick="filterMenu('popular', this)">⭐ Часто берут</button>
-    <button class="btn btn-outline" onclick="filterMenu('value', this)">💰 Выгодно</button>
+    <button class="btn active" onclick="filterMenu('all', this)" style="background: var(--brown); color: white;">Всё</button>
+    <button class="btn" onclick="filterMenu('trend', this)">🔥 В тренде</button>
+    <button class="btn" onclick="filterMenu('popular', this)">⭐ Часто берут</button>
+    <button class="btn" onclick="filterMenu('value', this)">💰 Выгодно</button>
   </div>
 
-  <div id="menu-list">
-    <div class="menu-section" data-cat="trend">
-      <div class="text-block">
-        <h3>🔥 В тренде</h3>
-        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
-          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Сырники с солёной карамелью</strong><span class="price">489 ₽</span></div>
-          <div class="menu-desc">Нежные сырники из домашнего творога, обжаренные до золотистой корочки, подаются с фирменной солёной карамелью и шариком ванильного мороженого.</div>
-        </div>
-        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
-          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Шакшука с рикоттой</strong><span class="price">429 ₽</span></div>
-          <div class="menu-desc">Блюдо ближневосточной кухни: яйца, запечённые в томатном соусе с болгарским перцем, луком и специями. Подаётся с нежной рикоттой и лепёшкой.</div>
-        </div>
-        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
-          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Омлет с лососем и авокадо</strong><span class="price">579 ₽</span></div>
-          <div class="menu-desc">Пышный омлет из трёх яиц с слабосолёным лососем, кусочками авокадо и свежей зеленью. Идеальный вариант для сытного завтрака.</div>
-        </div>
+  <div class="menu-grid" id="menuGrid">
+    <!-- Блюдо 1 -->
+    <div class="menu-card" data-cat="trend" onclick="openDishModal('Сырники с солёной карамелью', '489 ₽', 'Нежные сырники из домашнего творога, обжаренные до золотистой корочки, подаются с фирменной солёной карамелью и шариком ванильного мороженого.', 'Творог, яйца, мука, сахар, соль, карамельный соус, мороженое.', 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600')">
+      <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600" alt="Сырники">
+      <div class="menu-card-content">
+        <h3>Сырники с солёной карамелью</h3>
+        <div class="price">489 ₽</div>
+        <p class="short-desc">С творогом, карамелью и мороженым</p>
       </div>
     </div>
-
-    <div class="menu-section" data-cat="popular">
-      <div class="text-block">
-        <h3>⭐ Часто берут</h3>
-        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
-          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Блины с творогом</strong><span class="price">150 ₽</span></div>
-          <div class="menu-desc">Тонкие блины по домашнему рецепту с начинкой из нежного творога, заправленного сметаной и сахаром. Классика, которую любят все.</div>
-        </div>
-        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
-          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Капучино</strong><span class="price">130 ₽</span></div>
-          <div class="menu-desc">Классический итальянский кофе: эспрессо с добавлением горячего молока и густой молочной пенки. Идеальный баланс вкуса.</div>
-        </div>
-        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
-          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Завтрак «Mr. Monkey»</strong><span class="price">599 ₽</span></div>
-          <div class="menu-desc">Сытный сет: два блина с мясом, омлет с сыром, тост с маслом и джемом, а также чашка кофе на выбор. То, что нужно для бодрого утра!</div>
-        </div>
+    <!-- Блюдо 2 -->
+    <div class="menu-card" data-cat="trend" onclick="openDishModal('Шакшука с рикоттой', '429 ₽', 'Блюдо ближневосточной кухни: яйца, запечённые в томатном соусе с болгарским перцем, луком и специями. Подаётся с нежной рикоттой и лепёшкой.', 'Яйца, томаты, болгарский перец, лук, чеснок, специи, рикотта, лепёшка.', 'https://images.unsplash.com/photo-1590412200988-a436970781fa?w=600')">
+      <img src="https://images.unsplash.com/photo-1590412200988-a436970781fa?w=600" alt="Шакшука">
+      <div class="menu-card-content">
+        <h3>Шакшука с рикоттой</h3>
+        <div class="price">429 ₽</div>
+        <p class="short-desc">Яйца в томатном соусе с рикоттой</p>
       </div>
     </div>
-
-    <div class="menu-section" data-cat="value">
-      <div class="text-block">
-        <h3>💰 Выгодно</h3>
-        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
-          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Эспрессо</strong><span class="price">80 ₽</span></div>
-          <div class="menu-desc">Концентрированный кофе, приготовленный в кофемашине под высоким давлением. Бодрящий и насыщенный вкус.</div>
-        </div>
-        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
-          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Круассан</strong><span class="price">90 ₽</span></div>
-          <div class="menu-desc">Свежая слоёная булочка в форме полумесяца с хрустящей корочкой и нежной текстурой внутри. Отлично сочетается с кофе.</div>
-        </div>
-        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
-          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Блины с шоколадом</strong><span class="price">130 ₽</span></div>
-          <div class="menu-desc">Тонкие блины, щедро политые растопленным молочным шоколадом. Сладкое удовольствие для любого возраста.</div>
-        </div>
+    <!-- Блюдо 3 -->
+    <div class="menu-card" data-cat="trend" onclick="openDishModal('Омлет с лососем и авокадо', '579 ₽', 'Пышный омлет из трёх яиц с слабосолёным лососем, кусочками авокадо и свежей зеленью. Идеальный вариант для сытного завтрака.', 'Яйца, сливки, слабосолёный лосось, авокадо, зелень, соль, перец.', 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600')">
+      <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600" alt="Омлет">
+      <div class="menu-card-content">
+        <h3>Омлет с лососем и авокадо</h3>
+        <div class="price">579 ₽</div>
+        <p class="short-desc">С слабосолёным лососем</p>
       </div>
     </div>
-
-    <div class="menu-section" data-cat="all">
-      <div class="text-block">
-        <h3>☕ Напитки</h3>
-        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
-          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Латте</strong><span class="price">140 ₽</span></div>
-          <div class="menu-desc">Мягкий кофейный напиток на основе эспрессо с большим количеством горячего молока и небольшим слоем пенки.</div>
-        </div>
-        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
-          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Раф</strong><span class="price">150 ₽</span></div>
-          <div class="menu-desc">Нежный сливочный кофе: эспрессо, сливки и ванильный сахар, взбитые вместе до однородной текстуры.</div>
-        </div>
-        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
-          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Американо</strong><span class="price">100 ₽</span></div>
-          <div class="menu-desc">Эспрессо, разбавленный горячей водой. Лёгкий, но бодрящий напиток для любителей чистого кофейного вкуса.</div>
-        </div>
+    <!-- Блюдо 4 -->
+    <div class="menu-card" data-cat="popular" onclick="openDishModal('Блины с творогом', '150 ₽', 'Тонкие блины по домашнему рецепту с начинкой из нежного творога, заправленного сметаной и сахаром. Классика, которую любят все.', 'Мука, молоко, яйца, творог, сметана, сахар, соль.', 'https://images.unsplash.com/photo-1519676867240-f03562e64548?w=600')">
+      <img src="https://images.unsplash.com/photo-1519676867240-f03562e64548?w=600" alt="Блины">
+      <div class="menu-card-content">
+        <h3>Блины с творогом</h3>
+        <div class="price">150 ₽</div>
+        <p class="short-desc">Домашние, с нежным творогом</p>
       </div>
     </div>
-
-    <div class="menu-section" data-cat="all">
-      <div class="text-block">
-        <h3>🥞 Блины</h3>
-        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
-          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Блины с мясом</strong><span class="price">180 ₽</span></div>
-          <div class="menu-desc">Тонкие блины с сочной начинкой из говяжьего фарша, обжаренного с луком и специями. Подаются с сметаной.</div>
-        </div>
-        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
-          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Блины с красной икрой</strong><span class="price">250 ₽</span></div>
-          <div class="menu-desc">Праздничное угощение: блины с щедрой порцией красной икры и маслом. Идеально для особого случая.</div>
-        </div>
-        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
-          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Блины с бананом и Nutella</strong><span class="price">210 ₽</span></div>
-          <div class="menu-desc">Сладкие блины с начинкой из кусочков спелого банана и шоколадной пасты Nutella. Для тех, кто любит послаще.</div>
-        </div>
+    <!-- Блюдо 5 -->
+    <div class="menu-card" data-cat="popular" onclick="openDishModal('Капучино', '130 ₽', 'Классический итальянский кофе: эспрессо с добавлением горячего молока и густой молочной пенки. Идеальный баланс вкуса.', 'Эспрессо, молоко.', 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600')">
+      <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600" alt="Капучино">
+      <div class="menu-card-content">
+        <h3>Капучино</h3>
+        <div class="price">130 ₽</div>
+        <p class="short-desc">С густой молочной пенкой</p>
+      </div>
+    </div>
+    <!-- Блюдо 6 -->
+    <div class="menu-card" data-cat="popular" onclick="openDishModal('Завтрак «Mr. Monkey»', '599 ₽', 'Сытный сет: два блина с мясом, омлет с сыром, тост с маслом и джемом, а также чашка кофе на выбор. То, что нужно для бодрого утра!', 'Блины, мясной фарш, яйца, сыр, хлеб, масло, джем, кофе.', 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=600')">
+      <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=600" alt="Завтрак">
+      <div class="menu-card-content">
+        <h3>Завтрак «Mr. Monkey»</h3>
+        <div class="price">599 ₽</div>
+        <p class="short-desc">Полный сет для бодрого утра</p>
+      </div>
+    </div>
+    <!-- Блюдо 7 -->
+    <div class="menu-card" data-cat="value" onclick="openDishModal('Эспрессо', '80 ₽', 'Концентрированный кофе, приготовленный в кофемашине под высоким давлением. Бодрящий и насыщенный вкус.', 'Кофейные зёрна, вода.', 'https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=600')">
+      <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=600" alt="Эспрессо">
+      <div class="menu-card-content">
+        <h3>Эспрессо</h3>
+        <div class="price">80 ₽</div>
+        <p class="short-desc">Бодрящий и насыщенный</p>
+      </div>
+    </div>
+    <!-- Блюдо 8 -->
+    <div class="menu-card" data-cat="value" onclick="openDishModal('Круассан', '90 ₽', 'Свежая слоёная булочка в форме полумесяца с хрустящей корочкой и нежной текстурой внутри. Отлично сочетается с кофе.', 'Мука, масло, дрожжи, сахар, соль.', 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600')">
+      <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600" alt="Круассан">
+      <div class="menu-card-content">
+        <h3>Круассан</h3>
+        <div class="price">90 ₽</div>
+        <p class="short-desc">С хрустящей корочкой</p>
+      </div>
+    </div>
+    <!-- Блюдо 9 -->
+    <div class="menu-card" data-cat="value" onclick="openDishModal('Блины с шоколадом', '130 ₽', 'Тонкие блины, щедро политые растопленным молочным шоколадом. Сладкое удовольствие для любого возраста.', 'Мука, молоко, яйца, шоколад.', 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=600')">
+      <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=600" alt="Блины с шоколадом">
+      <div class="menu-card-content">
+        <h3>Блины с шоколадом</h3>
+        <div class="price">130 ₽</div>
+        <p class="short-desc">Сладкое удовольствие</p>
       </div>
     </div>
   </div>
 </section>
 
-<div class="contact-banner">
-  <h2>Готовы сделать заказ?</h2>
-  <p>Мы примем его по телефону или в WhatsApp</p>
-  <button onclick="openModal()" class="btn btn-primary">Заказать</button>
+<!-- Модалка блюда -->
+<div class="modal-overlay" id="dishModal">
+  <div class="modal">
+    <button class="close-btn" onclick="closeDishModal()">×</button>
+    <img id="dishModalImg" class="dish-modal-img" src="" alt="">
+    <h2 id="dishModalTitle" class="dish-modal-title"></h2>
+    <div id="dishModalPrice" class="dish-modal-price"></div>
+    <div class="dish-modal-ingredients">
+      <h4>Состав и описание</h4>
+      <p id="dishModalDesc"></p>
+      <p style="margin-top: 10px; font-weight: 600;">Ингредиенты:</p>
+      <p id="dishModalIngr"></p>
+    </div>
+    <div class="modal-buttons">
+      <button onclick="openOrderModal()" class="btn btn-primary">Заказать это блюдо</button>
+    </div>
+  </div>
 </div>
 
-<!-- Модальное окно -->
+<!-- Модалка заказа -->
 <div class="modal-overlay" id="orderModal">
   <div class="modal">
-    <button class="close-btn" onclick="closeModal()">×</button>
+    <button class="close-btn" onclick="closeOrderModal()">×</button>
     <h3>Оформить заказ</h3>
     <p>Выберите удобный способ связи, и мы примем ваш заказ.</p>
     <div class="modal-buttons">
@@ -142,28 +145,48 @@
   </div>
 </div>
 
-<script>
-function filterMenu(cat, btn) {
-  document.querySelectorAll('.filters button').forEach(b => {
-    b.classList.remove('active');
-    b.style.background = 'transparent'; 
-    b.style.color = 'var(--brown-dark)';
-  });
-  btn.style.background = 'var(--brown)';
-  btn.style.color = 'white';
+<footer>© 2026 Coffee Monkey · Барнаул</footer>
 
-  document.querySelectorAll('.menu-section').forEach(sec => {
-    const c = sec.getAttribute('data-cat');
+<script>
+// Фильтры
+function filterMenu(cat, btn) {
+  document.querySelectorAll('.filters .btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.menu-card').forEach(card => {
+    const c = card.getAttribute('data-cat');
     if (cat === 'all' || c === cat) {
-      sec.style.display = 'block';
+      card.style.display = 'block';
     } else {
-      sec.style.display = 'none';
+      card.style.display = 'none';
     }
   });
 }
 
-function openModal() { document.getElementById('orderModal').classList.add('active'); }
-function closeModal() { document.getElementById('orderModal').classList.remove('active'); }
-document.getElementById('orderModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+// Модалка блюда
+function openDishModal(title, price, desc, ingr, img) {
+  document.getElementById('dishModalTitle').innerText = title;
+  document.getElementById('dishModalPrice').innerText = price;
+  document.getElementById('dishModalDesc').innerText = desc;
+  document.getElementById('dishModalIngr').innerText = ingr;
+  document.getElementById('dishModalImg').src = img;
+  document.getElementById('dishModal').classList.add('active');
+}
+function closeDishModal() { document.getElementById('dishModal').classList.remove('active'); }
+
+// Модалка заказа
+function openOrderModal() { 
+  closeDishModal(); // закрываем меню блюда, если открыто
+  document.getElementById('orderModal').classList.add('active'); 
+}
+function closeOrderModal() { document.getElementById('orderModal').classList.remove('active'); }
+
+// Закрытие по клику вне окна
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', function(e) {
+    if (e.target === this) {
+      this.classList.remove('active');
+    }
+  });
+});
 </script>
 </body></html>
