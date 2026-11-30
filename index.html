@@ -12,7 +12,7 @@
     <li><a href="menu.html">Меню</a></li>
     <li><a href="gallery.html">Галерея</a></li>
     <li><a href="reviews.html">Отзывы</a></li>
-    <li><a href="tel:+79835480494" class="nav-cta">Позвонить</a></li>
+    <li><button onclick="openModal()" class="nav-cta">Заказать</button></li>
   </ul></nav>
 </header>
 
@@ -25,9 +25,8 @@
   </div>
 </div>
 
-<!-- Блок с очень большим количеством текста -->
 <section>
-  <h2>Добро пожаловать в Coffee Monkey</h2>
+  <h2>Добро пожаловать</h2>
   <div class="text-block">
     <h3>Наша история</h3>
     <p>Coffee Monkey появилась как маленькая мечта о месте, где каждый сможет почувствовать себя как дома. Мы открылись на Взлётной, 33к5 в бизнес-центре «Глобус» и сразу полюбились жителям Индустриального района. Наша главная идея — это не просто кофейня, а место силы, где можно начать утро с чашки ароматного эспрессо и тарелки горячих блинов.</p>
@@ -36,48 +35,37 @@
 
   <div class="text-block">
     <h3>Почему выбирают нас?</h3>
-    <p><strong>1. Настоящая домашняя еда.</strong> Наши блины готовятся по традиционным рецептам, которые передаются из поколения в поколение. Мы не используем полуфабрикаты, а тесто замешиваем каждое утро вручную.</p>
-    <p><strong>2. Свежеобжаренный кофе.</strong> Мы работаем только с проверенными поставщиками зерна. Каждая чашка — это идеальный баланс кислотности и горечи, который достигается благодаря точной настройке кофемашины.</p>
-    <p><strong>3. Доступные цены.</strong> Средний чек в нашей кофейне составляет всего 300 рублей. Мы верим, что вкусная еда и качественный кофе должны быть доступны каждому, а не только по особым случаям.</p>
-    <p><strong>4. Уютная атмосфера.</strong> Панорамные окна, мягкий свет, приветливые бариста — всё это создаёт ощущение уюта и спокойствия. У нас можно поработать за ноутбуком, встретиться с друзьями или просто почитать книгу.</p>
-  </div>
-
-  <div class="text-block">
-    <h3>Наша философия</h3>
-    <p>Мы верим, что кофейня — это не просто точка на карте. Это место, где рождаются идеи, заключаются сделки, случаются первые свидания и просто проходят хорошие дни. Coffee Monkey — это пространство, где каждый гость чувствует себя желанным.</p>
-    <p>Мы всегда рады новым лицам и счастливы видеть постоянных гостей. Если вы ещё не были у нас — заходите, мы угостим вас лучшим кофе в районе!</p>
+    <p><strong>1. Настоящая домашняя еда.</strong> Наши блины готовятся по традиционным рецептам. Мы не используем полуфабрикаты, а тесто замешиваем каждое утро вручную.</p>
+    <p><strong>2. Свежеобжаренный кофе.</strong> Мы работаем только с проверенными поставщиками зерна. Каждая чашка — это идеальный баланс кислотности и горечи.</p>
+    <p><strong>3. Доступные цены.</strong> Средний чек в нашей кофейне составляет всего 300 рублей. Мы верим, что вкусная еда должна быть доступна каждому.</p>
+    <p><strong>4. Уютная атмосфера.</strong> Панорамные окна, мягкий свет, приветливые бариста — всё это создаёт ощущение уюта и спокойствия.</p>
   </div>
 </section>
 
-<!-- Фото атмосферы -->
 <section>
   <h2>Наша атмосфера</h2>
   <div class="gallery">
-    <img src="atm-1.jpg" alt="Вид на храм из окна">
+    <img src="atm-1.jpg" alt="Вид на храм">
     <img src="atm-2.jpg" alt="Гирлянды на окне">
     <img src="coffee-2.jpg" alt="Кофе у окна">
   </div>
   <div style="text-align:center;margin-top:24px"><a href="gallery.html" class="btn btn-outline">Смотреть всю галерею</a></div>
 </section>
 
-<!-- Меню-превью -->
 <section>
   <h2>Популярное из меню</h2>
   <div class="gallery" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
     <div class="text-block" style="text-align:center; padding: 24px;">
       <h3>🥞 Блины с творогом</h3>
       <p style="color: var(--brown-dark); font-weight: bold; font-size: 20px;">150 ₽</p>
-      <p>Классика, которую любят все. Нежные блины с домашним творогом.</p>
     </div>
     <div class="text-block" style="text-align:center; padding: 24px;">
       <h3>☕ Капучино</h3>
       <p style="color: var(--brown-dark); font-weight: bold; font-size: 20px;">130 ₽</p>
-      <p>Идеальный баланс эспрессо и молочной пенки.</p>
     </div>
     <div class="text-block" style="text-align:center; padding: 24px;">
       <h3>🍰 Сырники</h3>
       <p style="color: var(--brown-dark); font-weight: bold; font-size: 20px;">140 ₽</p>
-      <p>Нежные, с хрустящей корочкой и сметаной.</p>
     </div>
   </div>
   <div style="text-align:center;margin-top:32px"><a href="menu.html" class="btn btn-primary">Всё меню</a></div>
@@ -88,8 +76,27 @@
   <p>📍 ул. Взлётная, 33 к5, БЦ "Глобус", 1 этаж</p>
   <p>📞 +7 (983) 548-04-94</p>
   <p>🕒 Пн–Пт 08:00–19:00</p>
-  <a href="tel:+79835480494" class="btn btn-primary">Позвонить</a>
+  <button onclick="openModal()" class="btn btn-primary">Заказать</button>
 </div>
 
 <footer>© 2026 Coffee Monkey · Барнаул</footer>
+
+<!-- Модальное окно -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal()">×</button>
+    <h3>Оформить заказ</h3>
+    <p>Выберите удобный способ связи, и мы примем ваш заказ.</p>
+    <div class="modal-buttons">
+      <a href="tel:+79835480494" class="btn btn-primary">📞 Позвонить</a>
+      <a href="https://wa.me/79835480494" target="_blank" class="btn btn-outline">💬 Написать в WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal() { document.getElementById('orderModal').classList.add('active'); }
+function closeModal() { document.getElementById('orderModal').classList.remove('active'); }
+document.getElementById('orderModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+</script>
 </body></html>
