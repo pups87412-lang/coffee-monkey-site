@@ -2,7 +2,7 @@
 
 <div class="top-bar">
   <span>📍 Барнаул, ул. Взлётная, 33 к5, БЦ "Глобус", 1 этаж</span>
-  <span>📞 <a href="tel:+79835480494" class="phone">+7 (983) 548-04-94</a></span>
+  <span>📞 <a href="tel:+73852600232" class="phone">+7 (3852) 600-232</a></span>
 </div>
 
 <header>
@@ -10,34 +10,33 @@
   <nav><ul>
     <li><a href="about.html" class="active">О нас</a></li>
     <li><a href="menu.html">Меню</a></li>
-    <li><a href="gallery.html">Галерея</a></li>
     <li><a href="reviews.html">Отзывы</a></li>
-    <li><a href="tel:+79835480494" class="nav-cta">Позвонить</a></li>
+    <li><button onclick="openOrderModal()" class="nav-cta">Заказать</button></li>
   </ul></nav>
 </header>
 
 <section>
-  <h2>О нас</h2>
+  <h2 style="text-align: center; margin-top: 40px; font-size: 48px; margin-bottom: 60px;">О нас</h2>
   
-  <div class="text-block">
+  <div class="text-block" style="background: linear-gradient(135deg, #FDFBF7 0%, #F4E4C1 100%); border: none;">
     <h3>Наша история</h3>
     <p>Coffee Monkey — это уютная кофейня-блинная, которая распахнула свои двери для гостей в Индустриальном районе Барнаула. Мы находимся по адресу <strong>ул. Взлётная, 33 к5, БЦ "Глобус", 1 этаж</strong>. Наша главная цель — создать место, где каждый сможет насладиться вкусной домашней едой и качественным кофе по доступным ценам.</p>
     <p>Мы начинали как небольшая точка с кофе с собой, но благодаря любви наших гостей выросли в полноценную кофейню-блинную. Теперь у нас можно не только взять кофе, но и полноценно позавтракать, пообедать или просто провести время с друзьями за чашкой ароматного напитка.</p>
   </div>
 
-  <div class="text-block">
+  <div class="text-block" style="background: linear-gradient(135deg, #F4E4C1 0%, #FDFBF7 100%); border: none;">
     <h3>Наш подход</h3>
     <p>Мы готовим блины по домашним рецептам. Каждое утро мы замешиваем тесто вручную, чтобы вы могли почувствовать тот самый вкус детства. Наши повара следят за качеством каждого ингредиента, а бариста настраивают кофемашину так, чтобы каждая чашка была идеальной.</p>
     <p>Средний чек в нашей кофейне составляет около <strong>300 рублей</strong>. Мы уверены, что вкусная еда не должна стоить дорого. Именно поэтому наши цены остаются доступными для каждого жителя района.</p>
   </div>
 
-  <div class="text-block">
+  <div class="text-block" style="background: linear-gradient(135deg, #FDFBF7 0%, #F4E4C1 100%); border: none;">
     <h3>Что говорят гости</h3>
     <p>Наши гости часто отмечают приветливый персонал: <em>«Ощущение счастья когда заходишь. Девочки здороваются с каждым кто открыл дверь. Чай таежный невероятно вкусный!»</em>. Также хвалят скорость подачи и вкус блюд: <em>«Очень уютное кафе с быстрой подачей заказа и очень вкусными блюдами»</em>.</p>
     <p>Мы гордимся тем, что наши гости возвращаются к нам снова и снова. Кто-то забегает на пять минут за капучино с собой, а кто-то остаётся на целый час, чтобы насладиться завтраком у панорамного окна с видом на город.</p>
   </div>
 
-  <div class="text-block">
+  <div class="text-block" style="background: linear-gradient(135deg, #F4E4C1 0%, #FDFBF7 100%); border: none;">
     <h3>Режим работы</h3>
     <p>Мы работаем по будням с <strong>08:00 до 19:00</strong>. Приходите на завтрак или просто за чашкой кофе! Мы всегда рады новым лицам и счастливы видеть постоянных гостей.</p>
   </div>
@@ -46,10 +45,29 @@
 <div class="contact-banner">
   <h2>Контакты</h2>
   <p>📍 ул. Взлётная, 33 к5, БЦ "Глобус", 1 этаж</p>
-  <p>📞 +7 (983) 548-04-94</p>
+  <p>📞 +7 (3852) 600-232</p>
   <p>🕒 Пн–Пт 08:00–19:00</p>
-  <a href="tel:+79835480494" class="btn btn-primary">Позвонить</a>
+  <button onclick="openOrderModal()" class="btn btn-primary">Заказать</button>
 </div>
 
 <footer>© 2026 Coffee Monkey · Барнаул</footer>
+
+<!-- Модальное окно -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <button class="close-btn" onclick="closeOrderModal()">×</button>
+    <h3>Оформить заказ</h3>
+    <p>Выберите удобный способ связи, и мы примем ваш заказ.</p>
+    <div class="modal-buttons">
+      <a href="tel:+73852600232" class="btn btn-primary">📞 Позвонить</a>
+      <a href="https://wa.me/73852600232" target="_blank" class="btn btn-outline">💬 Написать в WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<script>
+function openOrderModal() { document.getElementById('orderModal').classList.add('active'); }
+function closeOrderModal() { document.getElementById('orderModal').classList.remove('active'); }
+document.getElementById('orderModal').addEventListener('click', function(e) { if (e.target === this) closeOrderModal(); });
+</script>
 </body></html>
