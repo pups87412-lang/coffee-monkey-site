@@ -12,29 +12,14 @@
     <li><a href="menu.html">Меню</a></li>
     <li><a href="gallery.html">Галерея</a></li>
     <li><a href="reviews.html" class="active">Отзывы</a></li>
-    <li><button onclick="openModal()" class="nav-cta">Заказать</button></li>
+    <li><button onclick="openOrderModal()" class="nav-cta">Заказать</button></li>
   </ul></nav>
 </header>
 
 <section>
   <h2>Отзывы гостей</h2>
   
-  <div class="review-form">
-    <h3>Оставить отзыв</h3>
-    <form id="reviewForm">
-      <input type="text" id="reviewName" placeholder="Ваше имя" required>
-      <div class="star-rating" id="starRating">
-        <span data-value="1">★</span>
-        <span data-value="2">★</span>
-        <span data-value="3">★</span>
-        <span data-value="4">★</span>
-        <span data-value="5">★</span>
-      </div>
-      <textarea id="reviewText" placeholder="Поделитесь впечатлениями..." required></textarea>
-      <button type="submit" class="btn btn-primary">Отправить отзыв</button>
-    </form>
-  </div>
-
+  <!-- Список отзывов -->
   <div id="reviewsList">
     <div class="text-block" style="border-left: 6px solid var(--brown);">
       <h3>Юля Кари ★★★★★</h3>
@@ -48,19 +33,49 @@
       <h3>Мария ★★★★★</h3>
       <p style="font-style: italic;">«Прекрасное место! Очень вежливый персонал. Вкусная еда и приятная атмосфера. Приду ещё!»</p>
     </div>
+    <div class="text-block" style="border-left: 6px solid var(--brown);">
+      <h3>Дмитрий ★★★★☆</h3>
+      <p style="font-style: italic;">«Хорошее место для быстрого перекуса. Блины вкусные, кофе бодрит. Иногда бывает многолюдно, но это говорит о популярности.»</p>
+    </div>
+    <div class="text-block" style="border-left: 6px solid var(--brown);">
+      <h3>Елена ★★★★★</h3>
+      <p style="font-style: italic;">«Заказывали завтрак "Mr. Monkey" — очень сытно и вкусно! Блины с творогом просто тают во рту. Обязательно вернёмся.»</p>
+    </div>
+    <div class="text-block" style="border-left: 6px solid var(--brown);">
+      <h3>Олег ★★★★★</h3>
+      <p style="font-style: italic;">«Лучший капучино в Индустриальном районе! Плюс панорамные окна и вид на храм — атмосфера располагает.»</p>
+    </div>
+  </div>
+
+  <!-- Кнопка для открытия формы -->
+  <div style="text-align: center; margin-top: 40px;">
+    <button class="btn btn-primary" onclick="toggleReviewForm()" id="reviewToggleBtn" style="font-size: 18px; padding: 15px 40px;">Оставить свой отзыв</button>
+  </div>
+
+  <!-- Скрытая форма -->
+  <div class="review-form-container" id="reviewFormContainer">
+    <div class="review-form">
+      <h3>Поделитесь впечатлениями</h3>
+      <form id="reviewForm">
+        <input type="text" id="reviewName" placeholder="Ваше имя" required>
+        <div class="star-rating" id="starRating">
+          <span data-value="1">★</span>
+          <span data-value="2">★</span>
+          <span data-value="3">★</span>
+          <span data-value="4">★</span>
+          <span data-value="5">★</span>
+        </div>
+        <textarea id="reviewText" placeholder="Что вам понравилось?" required></textarea>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Отправить отзыв</button>
+      </form>
+    </div>
   </div>
 </section>
 
-<div class="contact-banner">
-  <h2>Свяжитесь с нами</h2>
-  <p>Позвоните или напишите в WhatsApp</p>
-  <button onclick="openModal()" class="btn btn-primary">Заказать</button>
-</div>
-
-<!-- Модальное окно -->
+<!-- Модалка заказа -->
 <div class="modal-overlay" id="orderModal">
   <div class="modal">
-    <button class="close-btn" onclick="closeModal()">×</button>
+    <button class="close-btn" onclick="closeOrderModal()">×</button>
     <h3>Оформить заказ</h3>
     <p>Выберите удобный способ связи, и мы примем ваш заказ.</p>
     <div class="modal-buttons">
@@ -70,10 +85,28 @@
   </div>
 </div>
 
+<footer>© 2026 Coffee Monkey · Барнаул</footer>
+
 <script>
-function openModal() { document.getElementById('orderModal').classList.add('active'); }
-function closeModal() { document.getElementById('orderModal').classList.remove('active'); }
-document.getElementById('orderModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+// Модалка заказа
+function openOrderModal() { document.getElementById('orderModal').classList.add('active'); }
+function closeOrderModal() { document.getElementById('orderModal').classList.remove('active'); }
+document.getElementById('orderModal').addEventListener('click', function(e) { if (e.target === this) closeOrderModal(); });
+
+// Форма отзыва
+let formOpen = false;
+function toggleReviewForm() {
+  formOpen = !formOpen;
+  const container = document.getElementById('reviewFormContainer');
+  const btn = document.getElementById('reviewToggleBtn');
+  if (formOpen) {
+    container.classList.add('open');
+    btn.innerText = 'Скрыть форму';
+  } else {
+    container.classList.remove('open');
+    btn.innerText = 'Оставить свой отзыв';
+  }
+}
 
 let selectedRating = 5;
 const stars = document.querySelectorAll('#starRating span');
@@ -103,6 +136,7 @@ document.getElementById('reviewForm').addEventListener('submit', function(e) {
   this.reset();
   selectedRating = 5;
   stars.forEach(s => s.classList.add('active'));
+  toggleReviewForm();
   alert('Спасибо за ваш отзыв!');
 });
 </script>
