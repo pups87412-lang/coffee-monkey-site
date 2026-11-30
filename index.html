@@ -1,357 +1,81 @@
-﻿
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coffee Monkey — кофейня-блинная в Барнауле</title>
-<style>
-  :root {
-    --beige: #F7F3EC;
-    --beige-dark: #EDE5D8;
-    --green: #2D5A3D;
-    --green-light: #3E7A52;
-    --white: #FFFFFF;
-    --text: #2C2C2C;
-    --text-muted: #6B6B6B;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-    background: var(--beige);
-    color: var(--text);
-    line-height: 1.6;
-  }
-  a { text-decoration: none; color: inherit; }
 
-  /* Header */
-  header {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    background: rgba(247, 243, 236, 0.92);
-    backdrop-filter: blur(12px);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 48px;
-    z-index: 100;
-    border-bottom: 1px solid var(--beige-dark);
-  }
-  .logo {
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--green);
-    letter-spacing: -0.5px;
-  }
-  .logo span { color: var(--text-muted); font-weight: 400; }
-  nav ul {
-    display: flex;
-    gap: 32px;
-    list-style: none;
-    align-items: center;
-  }
-  nav a {
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--text);
-    transition: color 0.2s;
-  }
-  nav a:hover { color: var(--green); }
-  .nav-cta {
-    background: var(--green);
-    color: var(--white) !important;
-    padding: 10px 22px;
-    border-radius: 40px;
-    font-weight: 600 !important;
-    font-size: 14px !important;
-    transition: background 0.2s;
-  }
-  .nav-cta:hover { background: var(--green-light); }
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coffee Monkey — Главная</title><link rel="stylesheet" href="style.css"></head><body>
 
-  /* Hero */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 120px 24px 80px;
-    background: linear-gradient(180deg, var(--beige) 0%, var(--beige-dark) 100%);
-  }
-  .hero-content { max-width: 640px; }
-  .hero-badge {
-    display: inline-block;
-    background: var(--white);
-    color: var(--green);
-    font-size: 13px;
-    font-weight: 600;
-    padding: 6px 16px;
-    border-radius: 20px;
-    margin-bottom: 24px;
-    border: 1px solid var(--beige-dark);
-  }
-  .hero h1 {
-    font-size: 52px;
-    font-weight: 700;
-    line-height: 1.15;
-    color: var(--green);
-    margin-bottom: 20px;
-    letter-spacing: -1px;
-  }
-  .hero p {
-    font-size: 18px;
-    color: var(--text-muted);
-    margin-bottom: 36px;
-    max-width: 480px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 16px 36px;
-    border-radius: 50px;
-    font-weight: 600;
-    font-size: 16px;
-    transition: all 0.25s;
-    cursor: pointer;
-    border: none;
-  }
-  .btn-primary {
-    background: var(--green);
-    color: var(--white);
-  }
-  .btn-primary:hover { background: var(--green-light); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(45,90,61,0.25); }
-  .btn-outline {
-    background: transparent;
-    color: var(--green);
-    border: 2px solid var(--green);
-  }
-  .btn-outline:hover { background: var(--green); color: var(--white); }
-
-  /* Sections */
-  section {
-    padding: 96px 24px;
-    max-width: 1080px;
-    margin: 0 auto;
-  }
-  h2 {
-    font-size: 36px;
-    font-weight: 700;
-    text-align: center;
-    color: var(--green);
-    margin-bottom: 56px;
-    letter-spacing: -0.5px;
-  }
-  h2::after {
-    content: '';
-    display: block;
-    width: 48px;
-    height: 3px;
-    background: var(--green);
-    margin: 16px auto 0;
-    border-radius: 2px;
-  }
-
-  /* About */
-  .about-text {
-    max-width: 640px;
-    margin: 0 auto;
-    text-align: center;
-    font-size: 17px;
-    color: var(--text-muted);
-  }
-
-  /* Menu */
-  .menu-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 24px;
-  }
-  .menu-card {
-    background: var(--white);
-    border-radius: 20px;
-    padding: 32px;
-    border: 1px solid var(--beige-dark);
-    transition: transform 0.25s, box-shadow 0.25s;
-  }
-  .menu-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(45,90,61,0.08); }
-  .menu-card h3 {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--green);
-    margin-bottom: 20px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid var(--beige);
-  }
-  .menu-item {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px 0;
-    font-size: 15px;
-    border-bottom: 1px dashed var(--beige-dark);
-  }
-  .menu-item:last-child { border-bottom: none; }
-  .menu-item .price { font-weight: 700; color: var(--green); }
-
-  /* Gallery */
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 16px;
-  }
-  .gallery div {
-    height: 240px;
-    border-radius: 16px;
-    background-size: cover;
-    background-position: center;
-    transition: transform 0.3s;
-  }
-  .gallery div:hover { transform: scale(1.02); }
-  .g1 { background-image: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80'); }
-  .g2 { background-image: url('https://images.unsplash.com/photo-1521305916504-4a1121188589?w=600&q=80'); }
-  .g3 { background-image: url('https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80'); }
-  .g4 { background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80'); }
-
-  /* Contacts */
-  .contacts-wrapper {
-    background: var(--green);
-    border-radius: 28px;
-    padding: 64px 32px;
-    text-align: center;
-    color: var(--white);
-    max-width: 800px;
-    margin: 0 auto;
-  }
-  .contacts-wrapper h2 { color: var(--white); }
-  .contacts-wrapper h2::after { background: var(--beige); }
-  .contacts-wrapper p { font-size: 17px; margin: 12px 0; opacity: 0.92; }
-  .contacts-wrapper .btn-primary { background: var(--white); color: var(--green); margin-top: 28px; }
-  .contacts-wrapper .btn-primary:hover { background: var(--beige); }
-
-  /* Footer */
-  footer {
-    text-align: center;
-    padding: 32px 24px;
-    background: var(--green);
-    color: var(--beige);
-    font-size: 13px;
-    margin-top: 48px;
-  }
-
-  /* Mobile */
-  @media (max-width: 768px) {
-    header { padding: 14px 20px; }
-    nav ul { gap: 16px; }
-    nav a { font-size: 13px; }
-    .nav-cta { padding: 8px 16px; font-size: 12px !important; }
-    .hero h1 { font-size: 34px; }
-    .hero p { font-size: 16px; }
-    h2 { font-size: 28px; }
-    section { padding: 64px 20px; }
-    .contacts-wrapper { padding: 48px 24px; }
-  }
-</style>
-</head>
-<body>
+<div class="top-bar">
+  <span>📍 Барнаул, ул. Взлётная, 33 к5, БЦ "Глобус", 1 этаж</span>
+  <span>📞 Поддержка: <a href="tel:+79835480494" class="phone">+7 (983) 548-04-94</a></span>
+</div>
 
 <header>
   <div class="logo">Coffee <span>Monkey</span></div>
-  <nav>
-    <ul>
-      <li><a href="#about">О нас</a></li>
-      <li><a href="#menu">Меню</a></li>
-      <li><a href="#gallery">Галерея</a></li>
-      <li><a href="#contacts" class="nav-cta">Забронировать</a></li>
-    </ul>
-  </nav>
+  <nav><ul>
+    <li><a href="index.html" class="active">Главная</a></li>
+    <li><a href="about.html">О нас</a></li>
+    <li><a href="menu.html">Меню</a></li>
+    <li><a href="gallery.html">Галерея</a></li>
+    <li><a href="reviews.html">Отзывы</a></li>
+    <li><a href="tel:+79835480494" class="nav-cta">Позвонить</a></li>
+  </ul></nav>
 </header>
 
 <div class="hero">
-  <div class="hero-content">
-    <div class="hero-badge">Барнаул · Индустриальный район</div>
-    <h1>Кофейня-блинная<br>Coffee Monkey</h1>
-    <p>Домашние блины, свежеобжаренный кофе и уютное место на Взлётной. Средний чек — всего 300 ₽.</p>
-    <div class="btn-group">
-      <a href="#contacts" class="btn btn-primary">Забронировать столик</a>
-      <a href="#menu" class="btn btn-outline">Смотреть меню</a>
-    </div>
+  <h1>Кофейня-блинная<br>Coffee Monkey</h1>
+  <p>Домашние блины, свежий кофе и уют на Взлётной. Средний чек — всего 300 ₽.</p>
+  <div class="btn-group">
+    <a href="menu.html" class="btn btn-primary">Смотреть меню</a>
+    <a href="gallery.html" class="btn btn-outline">Наша атмосфера</a>
   </div>
 </div>
 
-<section id="about">
-  <h2>О нас</h2>
-  <p class="about-text">
-    Coffee Monkey — уютная кофейня-блинная на Взлётной, 33к5. Мы готовим блины по домашним рецептам,
-    варим кофе и создаём атмосферу, в которую хочется возвращаться. Wi-Fi, веранда, дог-френдли.
-  </p>
-</section>
-
-<section id="menu">
-  <h2>Меню</h2>
-  <div class="menu-grid">
-    <div class="menu-card">
-      <h3>🥞 Блины</h3>
-      <div class="menu-item"><span>Блины с творогом</span><span class="price">150 ₽</span></div>
-      <div class="menu-item"><span>Блины с мясом</span><span class="price">180 ₽</span></div>
-      <div class="menu-item"><span>Блины с красной икрой</span><span class="price">250 ₽</span></div>
-      <div class="menu-item"><span>Блины с шоколадом</span><span class="price">130 ₽</span></div>
-    </div>
-    <div class="menu-card">
-      <h3>☕ Кофе</h3>
-      <div class="menu-item"><span>Эспрессо</span><span class="price">80 ₽</span></div>
-      <div class="menu-item"><span>Капучино</span><span class="price">130 ₽</span></div>
-      <div class="menu-item"><span>Латте</span><span class="price">140 ₽</span></div>
-      <div class="menu-item"><span>Матча-латте</span><span class="price">150 ₽</span></div>
-    </div>
-    <div class="menu-card">
-      <h3>🍰 Десерты</h3>
-      <div class="menu-item"><span>Чизкейк</span><span class="price">160 ₽</span></div>
-      <div class="menu-item"><span>Тирамису</span><span class="price">170 ₽</span></div>
-      <div class="menu-item"><span>Круассан</span><span class="price">90 ₽</span></div>
-      <div class="menu-item"><span>Сырники</span><span class="price">140 ₽</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="gallery">
-  <h2>Галерея</h2>
+<section>
+  <h2>Наша атмосфера</h2>
   <div class="gallery">
-    <div class="g1"></div>
-    <div class="g2"></div>
-    <div class="g3"></div>
-    <div class="g4"></div>
+    <!-- Используем ваши фото. Убедитесь, что они лежат в папке с сайтом -->
+    <img src="atm-1.jpg" alt="Вид на храм из окна кофейни">
+    <img src="atm-2.jpg" alt="Уютный вид из окна с гирляндами">
+    <img src="coffee-2.jpg" alt="Кофе с собой на фоне храма">
+  </div>
+  <div style="text-align:center;margin-top:24px"><a href="gallery.html" class="btn btn-outline">Смотреть всю галерею</a></div>
+</section>
+
+<section>
+  <h2>О нас</h2>
+  <div class="card" style="text-align:center;max-width:700px;margin:0 auto">
+    <p>Уютная кофейня-блинная в Индустриальном районе. Готовим блины по домашним рецептам, варим кофе. Гости отмечают приветливый персонал и вкусные завтраки.</p>
+    <a href="about.html" class="btn btn-primary" style="margin-top:16px">Подробнее</a>
   </div>
 </section>
 
-<section id="contacts">
-  <div class="contacts-wrapper">
-    <h2>Контакты</h2>
-    <p>📍 г. Барнаул, ул. Взлётная, 33к5, 1 этаж</p>
-    <p>📞 +7 (983) 548-04-94</p>
-    <p>🕒 Пн–Пт 08:00–19:00</p>
-    <a href="https://wa.me/79835480494" class="btn btn-primary" target="_blank">Написать в WhatsApp</a>
+<section>
+  <h2>Популярное из меню</h2>
+  <div class="card-grid">
+    <div class="card"><h3>🥞 Блины с творогом</h3><p>150 ₽</p></div>
+    <div class="card"><h3>☕ Капучино</h3><p>130 ₽</p></div>
+    <div class="card"><h3>🍰 Сырники</h3><p>140 ₽</p></div>
   </div>
+  <div style="text-align:center;margin-top:24px"><a href="menu.html" class="btn btn-primary">Всё меню</a></div>
 </section>
 
-<footer>
-  © 2026 Coffee Monkey · Барнаул, Взлётная 33к5
-</footer>
+<section>
+  <h2>Отзывы гостей</h2>
+  <div class="card" style="border-left:4px solid var(--green)">
+    <div style="font-weight:700;color:var(--green);margin-bottom:8px">Юля Кари ★★★★★</div>
+    <p style="font-style:italic;color:var(--text-muted)">«Очень уютное кафе с быстрой подачей заказа и очень вкусными блюдами. И при этом цены "не кусаются"! Отличное место для завтрака»</p>
+  </div>
+  <div class="card" style="border-left:4px solid var(--green);margin-top:16px">
+    <div style="font-weight:700;color:var(--green);margin-bottom:8px">Андрей Зверев ★★★★★</div>
+    <p style="font-style:italic;color:var(--text-muted)">«Ощущение счастья когда заходишь. Девочки здороваются с каждым кто открыл дверь. Чай таежный невероятно вкусный!»</p>
+  </div>
+  <div style="text-align:center;margin-top:16px"><a href="reviews.html" class="btn btn-outline">Все отзывы</a></div>
+</section>
 
-<script>
-  document.querySelectorAll('nav a[href^="#"], .btn[href^="#"]').forEach(link => {
-    link.addEventListener('click', e => {
-      const href = link.getAttribute('href');
-      if (href && href.startsWith('#')) {
-        e.preventDefault();
-        const target = document.querySelector(href);
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-  });
-</script>
+<div class="contact-banner">
+  <h2>Ждём вас</h2>
+  <p>📍 ул. Взлётная, 33 к5, БЦ "Глобус", 1 этаж</p>
+  <p>📞 +7 (983) 548-04-94</p>
+  <p>🕒 Пн–Пт 08:00–19:00</p>
+  <a href="tel:+79835480494" class="btn btn-primary">Позвонить</a>
+</div>
 
-</body>
-</html>
+<footer>© 2026 Coffee Monkey · Барнаул</footer>
+</body></html>
