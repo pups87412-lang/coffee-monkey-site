@@ -1,4 +1,12 @@
-/* Модальное окно "Заказать" */
+:root {
+  --bg: #FDFBF7;
+  --bg-dark: #F4E4C1;
+  --brown: #D4A373;
+  --brown-dark: #B5835A;
+  --text: #4A3B32;
+  --text-muted: #8A7A6E;
+  --white: #FFFFFF;
+}/* Модальное окно "Заказать" */
 .modal-overlay {
   display: none;
   position: fixed;
