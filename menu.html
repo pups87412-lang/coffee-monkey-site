@@ -12,7 +12,7 @@
     <li><a href="menu.html" class="active">Меню</a></li>
     <li><a href="gallery.html">Галерея</a></li>
     <li><a href="reviews.html">Отзывы</a></li>
-    <li><a href="tel:+79835480494" class="nav-cta">Позвонить</a></li>
+    <li><button onclick="openModal()" class="nav-cta" style="border:none; cursor:pointer; font-family: inherit;">Заказать</button></li>
   </ul></nav>
 </header>
 
@@ -20,7 +20,7 @@
   <h2>Меню</h2>
   
   <div style="text-align: center; margin-bottom: 32px;">
-    <p style="color: var(--text-muted); font-size: 18px;">Выберите категорию, чтобы увидеть наши хиты.</p>
+    <p style="color: var(--text-muted); font-size: 18px;">Выберите категорию или посмотрите всё меню с подробным описанием каждого блюда.</p>
   </div>
 
   <div class="filters" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px;">
@@ -35,9 +35,18 @@
     <div class="menu-section" data-cat="trend">
       <div class="text-block">
         <h3>🔥 В тренде</h3>
-        <div class="menu-item"><span>Сырники с солёной карамелью</span><span class="price">489 ₽</span></div>
-        <div class="menu-item"><span>Шакшука с рикоттой</span><span class="price">429 ₽</span></div>
-        <div class="menu-item"><span>Омлет с лососем и авокадо</span><span class="price">579 ₽</span></div>
+        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
+          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Сырники с солёной карамелью</strong><span class="price">489 ₽</span></div>
+          <div class="menu-desc">Нежные сырники из домашнего творога, обжаренные до золотистой корочки, подаются с фирменной солёной карамелью и шариком ванильного мороженого.</div>
+        </div>
+        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
+          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Шакшука с рикоттой</strong><span class="price">429 ₽</span></div>
+          <div class="menu-desc">Блюдо ближневосточной кухни: яйца, запечённые в томатном соусе с болгарским перцем, луком и специями. Подаётся с нежной рикоттой и лепёшкой.</div>
+        </div>
+        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
+          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Омлет с лососем и авокадо</strong><span class="price">579 ₽</span></div>
+          <div class="menu-desc">Пышный омлет из трёх яиц с слабосолёным лососем, кусочками авокадо и свежей зеленью. Идеальный вариант для сытного завтрака.</div>
+        </div>
       </div>
     </div>
 
@@ -45,9 +54,18 @@
     <div class="menu-section" data-cat="popular">
       <div class="text-block">
         <h3>⭐ Часто берут</h3>
-        <div class="menu-item"><span>Блины с творогом</span><span class="price">150 ₽</span></div>
-        <div class="menu-item"><span>Капучино</span><span class="price">130 ₽</span></div>
-        <div class="menu-item"><span>Завтрак «Mr. Monkey»</span><span class="price">599 ₽</span></div>
+        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
+          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Блины с творогом</strong><span class="price">150 ₽</span></div>
+          <div class="menu-desc">Тонкие блины по домашнему рецепту с начинкой из нежного творога, заправленного сметаной и сахаром. Классика, которую любят все.</div>
+        </div>
+        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
+          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Капучино</strong><span class="price">130 ₽</span></div>
+          <div class="menu-desc">Классический итальянский кофе: эспрессо с добавлением горячего молока и густой молочной пенки. Идеальный баланс вкуса.</div>
+        </div>
+        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
+          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Завтрак «Mr. Monkey»</strong><span class="price">599 ₽</span></div>
+          <div class="menu-desc">Сытный сет: два блина с мясом, омлет с сыром, тост с маслом и джемом, а также чашка кофе на выбор. То, что нужно для бодрого утра!</div>
+        </div>
       </div>
     </div>
 
@@ -55,9 +73,18 @@
     <div class="menu-section" data-cat="value">
       <div class="text-block">
         <h3>💰 Выгодно</h3>
-        <div class="menu-item"><span>Эспрессо</span><span class="price">80 ₽</span></div>
-        <div class="menu-item"><span>Круассан</span><span class="price">90 ₽</span></div>
-        <div class="menu-item"><span>Блины с шоколадом</span><span class="price">130 ₽</span></div>
+        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
+          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Эспрессо</strong><span class="price">80 ₽</span></div>
+          <div class="menu-desc">Концентрированный кофе, приготовленный в кофемашине под высоким давлением. Бодрящий и насыщенный вкус.</div>
+        </div>
+        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
+          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Круассан</strong><span class="price">90 ₽</span></div>
+          <div class="menu-desc">Свежая слоёная булочка в форме полумесяца с хрустящей корочкой и нежной текстурой внутри. Отлично сочетается с кофе.</div>
+        </div>
+        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
+          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Блины с шоколадом</strong><span class="price">130 ₽</span></div>
+          <div class="menu-desc">Тонкие блины, щедро политые растопленным молочным шоколадом. Сладкое удовольствие для любого возраста.</div>
+        </div>
       </div>
     </div>
 
@@ -65,35 +92,58 @@
     <div class="menu-section" data-cat="all">
       <div class="text-block">
         <h3>☕ Напитки</h3>
-        <div class="menu-item"><span>Латте</span><span class="price">140 ₽</span></div>
-        <div class="menu-item"><span>Раф</span><span class="price">150 ₽</span></div>
-        <div class="menu-item"><span>Американо</span><span class="price">100 ₽</span></div>
+        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
+          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Латте</strong><span class="price">140 ₽</span></div>
+          <div class="menu-desc">Мягкий кофейный напиток на основе эспрессо с большим количеством горячего молока и небольшим слоем пенки.</div>
+        </div>
+        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
+          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Раф</strong><span class="price">150 ₽</span></div>
+          <div class="menu-desc">Нежный сливочный кофе: эспрессо, сливки и ванильный сахар, взбитые вместе до однородной текстуры.</div>
+        </div>
+        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
+          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Американо</strong><span class="price">100 ₽</span></div>
+          <div class="menu-desc">Эспрессо, разбавленный горячей водой. Лёгкий, но бодрящий напиток для любителей чистого кофейного вкуса.</div>
+        </div>
       </div>
     </div>
 
     <div class="menu-section" data-cat="all">
       <div class="text-block">
         <h3>🥞 Блины</h3>
-        <div class="menu-item"><span>Блины с мясом</span><span class="price">180 ₽</span></div>
-        <div class="menu-item"><span>Блины с красной икрой</span><span class="price">250 ₽</span></div>
-        <div class="menu-item"><span>Блины с бананом и Nutella</span><span class="price">210 ₽</span></div>
+        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
+          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Блины с мясом</strong><span class="price">180 ₽</span></div>
+          <div class="menu-desc">Тонкие блины с сочной начинкой из говяжьего фарша, обжаренного с луком и специями. Подаются с сметаной.</div>
+        </div>
+        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
+          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Блины с красной икрой</strong><span class="price">250 ₽</span></div>
+          <div class="menu-desc">Праздничное угощение: блины с щедрой порцией красной икры и маслом. Идеально для особого случая.</div>
+        </div>
+        <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
+          <div style="display:flex; justify-content:space-between; width:100%;"><strong>Блины с бананом и Nutella</strong><span class="price">210 ₽</span></div>
+          <div class="menu-desc">Сладкие блины с начинкой из кусочков спелого банана и шоколадной пасты Nutella. Для тех, кто любит послаще.</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="contact-banner">
-  <h2>Забронировать столик</h2>
-  <p>Позвоните нам, и мы встретим вас с улыбкой!</p>
-  <a href="tel:+79835480494" class="btn btn-primary">Позвонить</a>
+<!-- Модальное окно -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal()">×</button>
+    <h3>Оформить заказ</h3>
+    <p>Выберите удобный способ связи, и мы примем ваш заказ.</p>
+    <div class="modal-buttons">
+      <a href="tel:+79835480494" class="btn btn-primary">📞 Позвонить</a>
+      <a href="https://wa.me/79835480494" target="_blank" class="btn btn-outline">💬 Написать в WhatsApp</a>
+    </div>
+  </div>
 </div>
 
 <script>
 function filterMenu(cat, btn) {
-  document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  // Меняем стиль кнопки, чтобы было понятно, какая выбрана
   document.querySelectorAll('.filters button').forEach(b => {
+    b.classList.remove('active');
     b.style.background = 'transparent'; 
     b.style.color = 'var(--brown-dark)';
   });
@@ -109,5 +159,16 @@ function filterMenu(cat, btn) {
     }
   });
 }
+
+// Модальное окно
+function openModal() {
+  document.getElementById('orderModal').classList.add('active');
+}
+function closeModal() {
+  document.getElementById('orderModal').classList.remove('active');
+}
+document.getElementById('orderModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
 </script>
 </body></html>
