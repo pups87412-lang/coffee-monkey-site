@@ -1,16 +1,11 @@
 :root {
   --bg: #FDFBF7;           /* Светлый бежевый фон */
-  --bg-dark: #F4E4C1;      /* Светло-желтый (основа для карточек) */
+  --bg-dark: #F4E4C1;      /* Светло-желтый */
   --brown: #D4A373;        /* Светло-коричневый */
   --brown-dark: #B5835A;   /* Темнее для акцентов */
   --text: #4A3B32;         /* Темно-коричневый текст */
   --text-muted: #8A7A6E;   /* Приглушенный текст */
   --white: #FFFFFF;
-  
-  /* Очень светло-зеленый */
-  --green-light: #E8F5E9;  /* Почти белый с зеленцой */
-  --green-soft: #C8E6C9;   /* Мягкий зеленый для ховера */
-  --green-title: #8FBC8F;  /* Светло-зеленый для названий блюд */
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -22,9 +17,9 @@ body {
 }
 a { text-decoration: none; color: inherit; }
 
-/* Верхняя полоса */
+/* Верхняя полоса (бежевая) */
 .top-bar {
-  background: var(--green-light);
+  background: var(--bg-dark);
   color: var(--text);
   font-size: 13px;
   padding: 10px 48px;
@@ -33,7 +28,7 @@ a { text-decoration: none; color: inherit; }
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  border-bottom: 1px solid var(--green-soft);
+  border-bottom: 1px solid var(--brown);
 }
 .top-bar .phone { font-weight: 700; color: var(--brown-dark); }
 
@@ -80,11 +75,11 @@ nav a, nav button, .btn {
   font-family: inherit;
 }
 nav a:hover, nav a.active, nav button:hover, .btn:hover {
-  background: var(--green-light);
+  background: var(--bg-dark);
   color: var(--text);
-  border-color: var(--green-soft);
+  border-color: var(--brown);
   transform: translateY(-2px);
-  box-shadow: 0 0 15px var(--green-light);
+  box-shadow: 0 0 15px rgba(212, 163, 115, 0.3);
 }
 .nav-cta {
   background: var(--brown) !important;
@@ -97,7 +92,7 @@ nav a:hover, nav a.active, nav button:hover, .btn:hover {
   box-shadow: 0 0 20px var(--bg-dark);
 }
 
-/* Hero */
+/* Hero (градиент бежевый) */
 .hero {
   padding: 100px 24px;
   text-align: center;
@@ -131,7 +126,7 @@ h2::after {
 }
 .text-block:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(200, 230, 201, 0.3);
+  box-shadow: 0 8px 20px rgba(212, 163, 115, 0.15);
 }
 .text-block h3 { font-size: 22px; color: var(--brown-dark); margin-bottom: 16px; }
 .text-block p { font-size: 16px; color: var(--text-muted); margin-bottom: 12px; }
@@ -153,8 +148,8 @@ h2::after {
 }
 .menu-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 20px rgba(200, 230, 201, 0.4);
-  border-color: var(--green-soft);
+  box-shadow: 0 10px 20px rgba(212, 163, 115, 0.2);
+  border-color: var(--brown);
 }
 .menu-card img {
   width: 100%;
@@ -163,32 +158,31 @@ h2::after {
   display: block;
 }
 
-/* ФОН ПОД НАЗВАНИЕМ И ЦЕНОЙ - ГРАДИЕНТ */
+/* ФОН ПОД НАЗВАНИЕМ И ЦЕНОЙ - БЕЛЫЙ */
 .menu-card-content {
   padding: 12px;
   text-align: center;
   cursor: pointer;
-  background: linear-gradient(135deg, var(--bg) 0%, var(--bg-dark) 100%);
-  border-top: 1px solid var(--bg-dark);
+  background: var(--white); /* Чисто белый фон */
 }
 
-/* НАЗВАНИЕ БЛЮДА - СВЕТЛО-ЗЕЛЕНОЕ */
+/* НАЗВАНИЕ БЛЮДА - КОРИЧНЕВОЕ */
 .menu-card-content h3 {
   font-size: 15px;
-  color: var(--green-title);
+  color: var(--brown-dark); /* Коричневый, без зелёного */
   margin-bottom: 6px;
   line-height: 1.3;
   transition: color 0.2s;
   font-weight: 600;
 }
 .menu-card-content:hover h3 {
-  color: var(--green-soft);
+  color: var(--brown);
 }
 
-/* ЦЕНА - КОРИЧНЕВАЯ */
+/* ЦЕНА - ТЕМНО-КОРИЧНЕВАЯ */
 .menu-card-content .price {
   font-weight: 700;
-  color: var(--brown-dark);
+  color: var(--text); /* Темно-коричневый */
   font-size: 16px;
 }
 
@@ -228,7 +222,7 @@ h2::after {
 .dish-modal-img { width: 100%; height: 250px; object-fit: cover; border-radius: 16px; margin-bottom: 20px; }
 .dish-modal-title { font-size: 28px; color: var(--brown-dark); margin-bottom: 10px; }
 .dish-modal-price { font-size: 24px; font-weight: 700; color: var(--brown); margin-bottom: 20px; }
-.dish-modal-ingredients { text-align: left; background: var(--white); padding: 20px; border-radius: 16px; border: 1px solid var(--green-soft); }
+.dish-modal-ingredients { text-align: left; background: var(--white); padding: 20px; border-radius: 16px; border: 1px solid var(--bg-dark); }
 .dish-modal-ingredients h4 { color: var(--brown-dark); margin-bottom: 10px; }
 .dish-modal-ingredients p { font-size: 15px; color: var(--text-muted); }
 
@@ -246,7 +240,7 @@ h2::after {
 .contact-banner h2::after { background: var(--bg-dark); }
 .contact-banner p { font-size: 18px; margin: 12px 0; }
 .contact-banner .btn-primary { background: var(--white); color: var(--brown-dark); margin-top: 20px; }
-.contact-banner .btn-primary:hover { background: var(--green-light); }
+.contact-banner .btn-primary:hover { background: var(--bg-dark); }
 
 /* Подвал */
 footer {
@@ -265,7 +259,7 @@ footer {
   background: var(--white);
   padding: 32px;
   border-radius: 24px;
-  border: 1px solid var(--green-soft);
+  border: 1px solid var(--bg-dark);
   margin-top: 24px;
 }
 .review-form h3 { color: var(--brown-dark); margin-bottom: 20px; font-size: 22px; text-align: center; }
@@ -277,8 +271,8 @@ footer {
 }
 .review-form input:focus, .review-form textarea:focus {
   outline: none;
-  border-color: var(--green-soft);
-  box-shadow: 0 0 0 3px var(--green-light);
+  border-color: var(--brown);
+  box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.2);
 }
 .star-rating { display: flex; gap: 6px; margin-bottom: 16px; font-size: 32px; cursor: pointer; justify-content: center; }
 .star-rating span { color: #E0D5C5; transition: color 0.2s; }
