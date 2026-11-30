@@ -12,7 +12,7 @@
     <li><a href="menu.html" class="active">Меню</a></li>
     <li><a href="gallery.html">Галерея</a></li>
     <li><a href="reviews.html">Отзывы</a></li>
-    <li><button onclick="openModal()" class="nav-cta" style="border:none; cursor:pointer; font-family: inherit;">Заказать</button></li>
+    <li><button onclick="openModal()" class="nav-cta">Заказать</button></li>
   </ul></nav>
 </header>
 
@@ -31,7 +31,6 @@
   </div>
 
   <div id="menu-list">
-    <!-- В тренде -->
     <div class="menu-section" data-cat="trend">
       <div class="text-block">
         <h3>🔥 В тренде</h3>
@@ -50,7 +49,6 @@
       </div>
     </div>
 
-    <!-- Часто берут -->
     <div class="menu-section" data-cat="popular">
       <div class="text-block">
         <h3>⭐ Часто берут</h3>
@@ -69,7 +67,6 @@
       </div>
     </div>
 
-    <!-- Выгодно -->
     <div class="menu-section" data-cat="value">
       <div class="text-block">
         <h3>💰 Выгодно</h3>
@@ -88,7 +85,6 @@
       </div>
     </div>
 
-    <!-- Все остальные -->
     <div class="menu-section" data-cat="all">
       <div class="text-block">
         <h3>☕ Напитки</h3>
@@ -127,6 +123,12 @@
   </div>
 </section>
 
+<div class="contact-banner">
+  <h2>Готовы сделать заказ?</h2>
+  <p>Мы примем его по телефону или в WhatsApp</p>
+  <button onclick="openModal()" class="btn btn-primary">Заказать</button>
+</div>
+
 <!-- Модальное окно -->
 <div class="modal-overlay" id="orderModal">
   <div class="modal">
@@ -160,15 +162,8 @@ function filterMenu(cat, btn) {
   });
 }
 
-// Модальное окно
-function openModal() {
-  document.getElementById('orderModal').classList.add('active');
-}
-function closeModal() {
-  document.getElementById('orderModal').classList.remove('active');
-}
-document.getElementById('orderModal').addEventListener('click', function(e) {
-  if (e.target === this) closeModal();
-});
+function openModal() { document.getElementById('orderModal').classList.add('active'); }
+function closeModal() { document.getElementById('orderModal').classList.remove('active'); }
+document.getElementById('orderModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
 </script>
 </body></html>
